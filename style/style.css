@@ -1,0 +1,507 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root{
+    --primary:#FDFFFC;
+    --secondly:#235789;
+    --black:#020100;
+    --red:#C1292E;
+    --yellow:#F1D302;
+    --gray:#a0b5c2;
+    --shadow: 4px 6px 12px 0px rgba(0, 0, 0, 0.15);
+    --border: rgb(223, 222, 222);
+
+}
+/* site header */
+
+
+header{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+body{
+    background-color: var(--primary);
+    width: 100%;
+}
+
+
+.appTitle{
+    margin-left: 16px;
+}
+
+.search{
+    background-color: var(--secondly);
+    border-radius: 16px;
+    max-width: 400px;
+    width: 100%;
+    display: flex;
+}   
+
+.search input{
+    padding: 16px;
+    width: 100%;
+    border-size: border-box;
+    border: none;
+    background-color: var(--secondly);
+    outline: none;
+    border-radius: 16px;
+    color: var(--primary);
+}
+
+.search input::placeholder{
+    color: var(--primary);
+    opacity: 1;
+}
+
+
+.search button{
+    margin-right: 8px;
+    padding: 8px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: var(--primary);
+}
+
+.search button i{
+    color: var(--secondly);
+ 
+}
+
+
+.profile{
+    display: flex;
+    padding: 0 8px;
+
+}
+.profile img{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    margin: 8px;
+}
+
+.profile p{
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+
+
+.sideAndMain{
+    display: flex;
+    
+}
+
+
+
+/* sidebar for the site */
+
+aside{
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 20px;
+    padding: 16px;
+    height: 100vh;
+    
+}
+.homeLink{
+    text-decoration: none;
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 16px;
+    background-color: var(--secondly);
+    transition: background-color 0.4s;
+}
+
+
+.linka{
+    text-decoration: none;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 16px;
+    transition: background-color 0.4s;
+}
+
+.linka:hover{
+    background-color: var(--secondly);
+    color: var(--primary);
+}
+
+
+/* main part which have cards like continueLearningCard and tag */
+
+
+main {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.addButton button{
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    color: var(--secondly);
+    box-shadow: var(--shadow);
+}
+
+
+
+.continueLearningWrapper{
+    border-radius: 24px;
+    padding: 16px;
+    width: 80vw;
+    
+}
+
+.continueLearningCardList{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    background: transparent;
+    border-radius: 24px;
+    padding: 16px 0;
+
+}
+
+.continueLearningCardList::-webkit-scrollbar{
+    height: 6px;
+}
+.continueLearningCardList::-webkit-scrollbar-track{
+    background-color: var(--primary);
+    margin: 4px;
+    border-radius: 24px;
+
+}
+.continueLearningCardList::-webkit-scrollbar-thumb{
+    background-color: var(--gray);
+    border-radius: 24px;
+}
+
+.continueLearningHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    margin-right: 16px;
+}
+
+.continueLearningHeader a{
+    text-decoration: none;
+    color: var(--secondly);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.continueLearning > h2{
+    margin-bottom: 16px;
+}
+
+.continueLearningCard{
+    width: 250px;
+    border: 2px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 200px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background-color: var(--primary);
+    box-shadow: 4px 6px 12px 0px rgba(0, 0, 0, 0.15);
+    
+}
+
+.cardText{
+    display: -webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+
+}
+
+.cardFooter{
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    align-items: center;
+}
+
+.fa-star{
+    color:var(--yellow)
+}
+
+/* this is tags section where all tag list */
+
+.tagsList h2{
+    margin-bottom: 16px;
+}
+
+.tags{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    background: transparent;
+    border-radius: 24px ;
+    padding: 16px 0;
+}
+
+.tags *{
+    padding: 8px 16px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--border);
+    background-color: var(--primary);
+    box-shadow: var(--shadow);
+
+}
+
+
+
+.tagsWrap{
+    border-radius: 24px;
+    padding: 16px;
+    width: 80vw;
+    
+}
+
+
+
+.tags::-webkit-scrollbar{
+    height: 6px;
+}
+.tags::-webkit-scrollbar-track{
+    background-color: var(--primary);
+    margin: 8px;
+}
+.tags::-webkit-scrollbar-thumb{
+    background-color: var(--gray);
+    border-radius: 24px;
+}
+.tagsListHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-right: 16px;
+}
+
+.tagsListHeader a{
+    text-decoration: none;
+    color: var(--secondly);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* recent and favorite section */
+
+.recentAndFavoriteWrapper{
+    border-radius: 24px;
+    padding: 16px;
+    width: 80vw;   
+}
+
+
+.recentAndFavoriteHeader a{
+    text-decoration: none;
+    color: var(--secondly);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.recentAndFavoriteCardList{
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    background: transparent;
+    border-radius: 24px;
+    padding: 8px 0;
+
+}
+
+.recentCard, .favoriteCard{
+    flex:1;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background-color: var(--primary);
+}
+
+.cardNameAndList{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+}
+
+.recentCardList, .favoriteCardList{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.recentNote, .favoriteNote{
+    width: 100%;
+    border: 2px solid var(--border);
+    padding: 8px;
+    display: flex;
+    border-radius: 16px;
+}
+
+.favoriteNote{
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.recentCardFooter a,.favoriteCardFooter a{
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    color: var(--secondly);
+    text-decoration: none;
+    margin-top: 16px;
+}
+
+.fa-clock-rotate-left{
+    color: var(--secondly);
+}
+
+
+
+/* new notes input form  */
+
+.NewNoteOverlay{
+    display: none;
+    background-color: rgba(0, 0, 0, 0.581);
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.NewNoteOverlay form{
+    background-color: aliceblue;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.formHeader button{
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+}
+
+.title{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.title input{
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+}
+
+.category{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.category select{
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+}
+
+.notes{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+}
+
+.notes textarea{
+    height: 30vh;
+    width: 30vw;
+    resize: none;
+    border-radius: 16px;
+    border: none;
+    padding: 10px;
+}
+.notes textarea::-webkit-scrollbar{
+    width: 4px;
+}
+
+.notes textarea::-webkit-scrollbar-track{
+    background-color: aliceblue;
+    margin: 10px 0;
+}
+
+.notes textarea::-webkit-scrollbar-thumb{
+    background-color: rgb(0, 0, 0);
+    border-radius: 24px;
+}
+.favorite{
+    display: flex;
+    gap: 16px;
+}
+
+.formButtons{
+    display: flex;
+    justify-content: space-between;
+}
+
+.formCancel{
+    padding: 8px;
+    border-radius: 16px;
+    border: none;
+}
+
+.formSave{
+    padding: 8px;
+    border-radius: 16px;
+}

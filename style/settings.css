@@ -1,0 +1,236 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root{
+    --primary:#FDFFFC;
+    --secondly:#235789;
+    --black:#020100;
+    --red:#C1292E;
+    --yellow:#F1D302;
+    --gray:#a0b5c2;
+
+}
+/* site header */
+
+
+header{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+body{
+    background-color: var(--primary);
+
+}
+
+
+.appTitle{
+    margin-left: 16px;
+}
+
+.search{
+    background-color: var(--secondly);
+    border-radius: 16px;
+}   
+
+.search input{
+    padding: 16px;
+    width: 400px;
+    border: none;
+    background-color: var(--secondly);
+    outline: none;
+    border-radius: 16px;
+    color: var(--primary);
+}
+
+.search input::placeholder{
+    color: var(--primary);
+    opacity: 1;
+}
+
+
+.search button{
+    margin-right: 8px;
+    padding: 8px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: var(--primary);
+}
+
+.search button i{
+    color: var(--secondly);
+}
+
+
+.profile{
+    display: flex;
+    padding: 0 8px;
+
+}
+.profile img{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    margin: 8px;
+}
+
+.profile p{
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+
+
+.sideAndMain{
+    display: flex;
+    
+}
+
+
+
+/* sidebar for the site */
+
+aside{
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 20px;
+    padding: 16px;
+    height: 100vh;
+}
+.settingslinka{
+    text-decoration: none;
+    color: var(--primary);
+    padding: 8px 16px;
+    border-radius: 16px;
+    background-color: var(--secondly);
+    transition: background-color 0.4s;
+}
+
+
+.linka{
+    text-decoration: none;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 16px;
+    transition: background-color 0.4s;
+}
+
+.linka:hover{
+    background-color: var(--secondly);
+    color: var(--primary);
+}
+
+main{
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+.settings h2{
+    padding: 16px;
+}
+.theamOptions{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+.theamOptions button{
+    width: 60px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background-color: var(--secondly);
+    color: var(--primary);
+    border: none;
+}
+
+.data{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+}
+.dataOptions{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.dataOptions button{
+    width: 60px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background-color: var(--secondly);
+    color: var(--primary);
+    border: none;
+
+}
+
+.account{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.accountOptions{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.accountOptions button{
+    width: 60px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background-color: var(--secondly);
+    color: var(--primary);
+    border: none;
+}
+
+.about{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;    
+}
+
+.aboutOptions{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.aboutOptions button{
+    width: 60px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background-color: var(--secondly);
+    color: var(--primary);
+    border: none;
+}
