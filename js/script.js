@@ -164,7 +164,11 @@ function renderTag(){
         newTag.innerText=tag.name;
         tags.append(newTag);
     });
-}
+    let newTag = document.createElement("button");
+    newTag.className="newTag"
+    newTag.innerHTML=`<i class="fa-solid fa-circle-plus"></i>Add Tag`
+    tags.append(newTag)
+} 
 
 function noteView(id){
     let note = noteList.find(note=>note.id===Number(id));
