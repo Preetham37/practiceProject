@@ -12,8 +12,12 @@
     --red:#C1292E;
     --yellow:#F1D302;
     --gray:#a0b5c2;
-    --shadow: 4px 6px 12px 0px rgba(0, 0, 0, 0.15);
-    --border: rgb(223, 222, 222);
+    --shadow:0 1px 2px rgba(0, 0, 0, 0.02),
+    0 2px 4px rgba(0, 0, 0, 0.02),
+    0 4px 8px rgba(0, 0, 0, 0.02),
+    0 8px 16px rgba(0, 0, 0, 0.02),
+    0 16px 32px rgba(0, 0, 0, 0.02);
+    --border:2px solid rgb(228, 228, 228);
 
 }
 /* site header */
@@ -94,12 +98,8 @@ body{
     font-weight: 600;
 }
 
-
-
-
 .sideAndMain{
     display: flex;
-    
 }
 
 
@@ -148,6 +148,11 @@ main {
     display: flex;
     flex-direction: column;
     gap: 36px;
+}
+
+.addButton{
+    width: 90px;
+    height: 90px;
 }
 
 .addButton button{
@@ -216,7 +221,7 @@ main {
 
 .continueLearningCard{
     width: 250px;
-    border: 2px solid var(--border);
+    border:var(--border);
     padding: 24px;
     display: flex;
     flex-direction: column;
@@ -228,12 +233,21 @@ main {
     
 }
 
+
+
 .cardText{
     display: -webkit-box;
     -webkit-box-orient:vertical;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 4;
     overflow: hidden;
 
+}
+
+.cardText h3{
+    display: -webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow: hidden;
 }
 
 .cardFooter{
@@ -268,9 +282,10 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    border: 2px solid var(--border);
+    border:var(--border);
     background-color: var(--primary);
     box-shadow: var(--shadow);
+
 
 }
 
@@ -314,7 +329,6 @@ main {
 
 .recentAndFavoriteWrapper{
     border-radius: 24px;
-    padding: 16px;
     width: 80vw;   
 }
 
@@ -324,6 +338,7 @@ main {
     color: var(--secondly);
     font-size: 16px;
     font-weight: 600;
+
 }
 
 .recentAndFavoriteCardList{
@@ -332,13 +347,13 @@ main {
     overflow-x: auto;
     background: transparent;
     border-radius: 24px;
-    padding: 8px 0;
+    padding: 24px;
 
 }
 
 .recentCard, .favoriteCard{
     flex:1;
-    border: 2px solid var(--border);
+    border:var(--border);
     box-shadow: var(--shadow);
     padding: 24px;
     display: flex;
@@ -366,7 +381,6 @@ main {
 
 .recentNote, .favoriteNote{
     width: 100%;
-    border: 2px solid var(--border);
     padding: 8px;
     display: flex;
     border-radius: 16px;
@@ -410,12 +424,14 @@ main {
 }
 
 .NewNoteOverlay form{
-    background-color: aliceblue;
+
+    background-color: var(--primary);
     border-radius: 16px;
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    border: var(--border);
 }
 
 .formHeader{
@@ -425,9 +441,10 @@ main {
 }
 
 .formHeader button{
+    border: var(--border);
     padding: 16px;
-    border: none;
     border-radius: 16px;
+    box-shadow: var(--shadow);
 }
 
 .title{
@@ -440,7 +457,8 @@ main {
 .title input{
     padding: 16px;
     border-radius: 16px;
-    border: none;
+    border: var(--border);
+    box-shadow: var(--shadow);
 }
 
 .category{
@@ -451,9 +469,10 @@ main {
 }
 
 .category select{
+    box-shadow: var(--shadow);
     padding: 16px;
     border-radius: 16px;
-    border: none;
+    border: var(--border);
 }
 
 .notes{
@@ -465,11 +484,12 @@ main {
 }
 
 .notes textarea{
+    box-shadow: var(--shadow);
     height: 30vh;
     width: 30vw;
     resize: none;
     border-radius: 16px;
-    border: none;
+    border: var(--border);
     padding: 10px;
 }
 .notes textarea::-webkit-scrollbar{
@@ -496,12 +516,169 @@ main {
 }
 
 .formCancel{
+    box-shadow: var(--shadow);
     padding: 8px;
     border-radius: 16px;
-    border: none;
+    border: var(--border);
 }
 
 .formSave{
+    box-shadow: var(--shadow);
     padding: 8px;
     border-radius: 16px;
+    border: var(--border);
+}
+
+
+          /* adding new tag section */
+.newTagOverlay{
+    background-color: rgba(0, 0, 0, 0.581);
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.NewTagNameSection{
+    background-color: var(--primary);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 16px;
+
+}
+
+.NewTagName{
+    border: var(--border);
+    padding: 16px;
+    border-radius: 16px;
+}
+
+.newTagForm{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.NewTagNameSectionButtons{
+    display: flex;
+    justify-content: space-between;
+}
+
+.NewTagCancel{
+    box-shadow: var(--shadow);
+    padding: 8px;
+    border-radius: 16px;
+    border: 2px solid var(--red);
+    color: #C1292E;
+    font-weight: 700;
+}
+
+.NewTagSave{
+    box-shadow: var(--shadow);
+    padding: 8px;
+    border-radius: 16px;
+    border: 2px solid var(--secondly);
+    background-color: var(--secondly);
+    color: var(--primary);
+    font-weight: 700;
+    
+}
+
+
+            /* note view from thins */
+
+.noteViewOverlay{
+    position:fixed;
+    overscroll-behavior: contain;
+    background-color: #02010098;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.noteViewContain{
+    background-color:var(--primary);
+    width: 60vw;
+    height: 70vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+
+    
+}
+
+.noteViewHeard{
+    height: 90%;
+}
+
+.noteViewHeard h3,.noteViewHeard textarea{
+    word-break: break-word;
+    padding: 8px;
+}
+
+.noteViewHeard h3{
+    font-size: 32px;
+}
+
+.noteViewHeard textarea{
+    overflow: auto;
+    font-size: 16px;
+    height: 90%;
+    width: 100%;
+    resize: none;
+    border: none;
+}
+
+.noteViewHeard textarea:focus{
+    border: none;
+    outline: none;
+    box-shadow: var(--shadow);
+}
+
+.noteViewFoot{
+    display: flex;
+    justify-content: space-between;
+    margin: auto 1rem 1rem 1rem;
+}
+
+.noteViewFootTasks{
+    display: flex;
+    gap: 2rem ;
+    align-items: center;
+}
+
+
+
+.noteViewDeleteButton{
+    padding: 16px;
+    border-radius: 16px;
+    border: var(--border);
+    background-color: var(--primary);
+    color: var(--red);
+
+}
+
+.noteViewEditButton{
+    padding: 16px;
+    border-radius: 16px;
+    border: var(--border);
+    background-color: var(--primary);
+    color: var(--secondly);
+}
+
+.noteViewButtons{
+    display: flex;
+    gap: 2rem ;
+    align-items: center;
 }
