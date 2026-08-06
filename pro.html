@@ -35,7 +35,7 @@
             <aside id="aside">
                 <a href="pro.html" class="homeLink"><i class="fa-solid fa-house"></i>  Home</a>
                 <a href="notes.html" class="linka"><i class="fa-solid fa-note-sticky"></i> Notes</a>
-                <a href="category.html" class="linka"><i class="fa-solid fa-layer-group"></i>  Category</a>    
+                <a href="tags.html" class="linka"><i class="fa-solid fa-layer-group"></i>  tags</a>    
                 <a href="settings.html" class="linka"><i class="fa-solid fa-gear"></i>  Settings</a>
             </aside>
 
@@ -74,8 +74,8 @@
 
                     <div class="tagsListHeader">
                         
-                        <h2>Tags</h2>
-                        <a href="category.html">view all <i class="fa-solid fa-arrow-right-long"></i></a>
+                        <h2>Tag</h2>
+                        <a href="tags.html">view all <i class="fa-solid fa-arrow-right-long"></i></a>
                     
                     </div>
 
@@ -108,7 +108,7 @@
                                 </div>
                                 <hr>
                                 <div class="recentCardFooter">
-                                    <a href="category.html">view all <i class="fa-solid fa-arrow-right-long"></i></a>
+                                    <a href="tags.html">view all <i class="fa-solid fa-arrow-right-long"></i></a>
                                 </div>
 
                             </div>
@@ -141,7 +141,7 @@
                                 
                                 <div class="favoriteCardFooter">
                                 
-                                    <a href="category.html">view all <i class="fa-solid fa-arrow-right-long"></i></a>
+                                    <a href="tags.html">view all <i class="fa-solid fa-arrow-right-long"></i></a>
                                 
                                 </div>
 
@@ -170,15 +170,15 @@
 
                     </div>
 
-                    <div class="category">
+                    <div class="formTags">
 
-                        <label for="category">Category</label>
-                        <select name="category" id="category">
-                            <option value="HTML">HTML</option>
-                            <option value="CSS">CSS</option>
-                            <option value="Javascript">Javascript</option>
-                        </select>
-
+                        <label for="tags">tags</label>
+                        <div class="selectAndNewButton">
+                            <select name="tags" id="tags">
+                                
+                            </select>
+                            <button type="button" class="newTag"><i class="fa-solid fa-circle-plus"></i>Add Tag</button>
+                        </div>
                     </div>
 
                     <div class="notes">
@@ -205,7 +205,7 @@
                     <h3>New Tag Name</h3>
                     <form class="newTagForm">
                         
-                        <input type="text" class="NewTagName" placeholder="Enter Tag Name">
+                        <input type="text" class="NewTagName" placeholder="Ex. CSS">
                         <div class="NewTagNameSectionButtons">
                             
                             <button type="button" class="NewTagCancel">cancel</button>

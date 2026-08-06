@@ -1,20 +1,20 @@
 let main = document.getElementById("main");
 let body = document.querySelector("body")
 let form=document.getElementById("myForm");
-let tags = document.querySelector(".tags")
-let category = document.getElementById("category");
+let tags = document.querySelector(".tags");
 let addingTag = document.querySelector(".addingTag");
 let newTagOverlay = document.querySelector(".newTagOverlay");
-let noteViewOverlay = document.querySelector(".noteViewOverlay")
+let noteViewOverlay = document.querySelector(".noteViewOverlay");
 let noteViewContain = document.querySelector(".noteViewContain");
 let NewNoteOverlay = document.querySelector(".NewNoteOverlay");
+let NewTagName = document.querySelector(".NewTagName")
 let continueLearningCardList = document.querySelector(".continueLearningCardList")
 let noteList=[];
-let categoryList = 
+let tagList = 
 [
-    {value:"html",name:"HTML"},
-    {value:"css",name:"CSS"},
-    {value:"javascript",name:"JAVASCRIPT"}      
+    {value:"HTML",name:"HTML"},
+    {value:"CSS",name:"CSS"},
+    {value:"JAVASCRIPT",name:"JAVASCRIPT"}      
 ];
 
 
@@ -22,6 +22,7 @@ let categoryList =
 
 
 lodeLocal();
+loadTagsLocal();
 renderNotes();
 renderTag();
 
@@ -38,8 +39,8 @@ main.addEventListener("click", function (e) {
 
     else if (e.target.closest(".continueLearningCard")){
         noteViewOverlay.style.display="flex";
-
-        noteView(e.target.id)
+        let note = e.target.closest(".continueLearningCard")
+        noteView(note.id)
     };
 });
 
@@ -58,7 +59,13 @@ NewNoteOverlay.addEventListener("click", function (e) {
 
     else if (e.target.className===("NewNoteOverlay")) {
         NewNoteOverlay.style.display = "none";
-    };
+    }
+
+    else if(e.target.closest(".newTag")){
+        newTagOverlay.style.display="flex";
+
+    }
+
     if (e.target.className===("addingTag")){
         print("yes")
     };
@@ -67,6 +74,8 @@ NewNoteOverlay.addEventListener("click", function (e) {
 newTagOverlay.addEventListener("click",function(e){
     if(e.target.closest(".NewTagSave")){
         e.preventDefault();
+        addTag(NewTagName.value)
+
     }
     else if(e.target.className==="newTagOverlay"){
         newTagOverlay.style.display="none";
@@ -78,7 +87,8 @@ noteViewOverlay.addEventListener("click",function(e){
         noteViewOverlay.style.display="none";
     }
    if(e.target.closest(".noteViewDeleteButton")){
-        deleteNotes(e.target.id)
+        let note = e.target.closest(".noteViewDeleteButton");
+        deleteNotes(note.id)
     }
 })
 
@@ -88,28 +98,42 @@ noteViewOverlay.addEventListener("click",function(e){
 
 
 
-
 function print(p){
     console.log(p);
-}
+};
 
 
 function saveLocal(){
-    localStorage.setItem("noteList",JSON.stringify(noteList))
-}
+    localStorage.setItem("noteList",JSON.stringify(noteList));
+};
 
 
 function lodeLocal(){
-    localSave = JSON.parse(localStorage.getItem("noteList"))
+    let localSave = JSON.parse(localStorage.getItem("noteList"));
     if (localSave!==null){
         noteList=localSave;
     }
-}
+};
+
+function saveTagsLocal(){
+    localStorage.setItem("tagList",JSON.stringify(tagList));
+};
+
+function loadTagsLocal(){
+    let localTags = JSON.parse(localStorage.getItem("tagList"));
+    if(localTags!==null){
+        tagList=localTags;
+    };
+};
+
+
+
+
 
 
 function addNote() {
     // function to add note to the noteList and render the notes
-    // the note have these properties: id, title, category, note, favorite
+    // the note have these properties: id, title, tags, note, favorite
 
     NewNoteOverlay.style.display = "none";
     let data = new FormData(form);  //data is an object that contains the form data 
@@ -118,7 +142,7 @@ function addNote() {
     let note = {
         id: Date.now(),
         title:data.get("title"),
-        category: data.get("category"),
+        tags: data.get("tags"),
         note: data.get("notes"),
         favorite: favoriteNote
     };
@@ -147,28 +171,13 @@ function renderNotes() {
             </div>
 
             <div class="cardFooter" id="${note.id}">
-                <h3 id="${note.id}">${note.category}</h3>
+                <h3 id="${note.id}">${note.tags}</h3>
                <i id="${note.id}" class="${fav}" ></i>
             </div>
         `;
-        continueLearningCardList.append(noteCard)
+        continueLearningCardList.append(noteCard);
     });
 }
-
-
-
-function renderTag(){
-    tags.innerHTML=``;
-    categoryList.forEach(tag=>{
-        let newTag = document.createElement("button");
-        newTag.innerText=tag.name;
-        tags.append(newTag);
-    });
-    let newTag = document.createElement("button");
-    newTag.className="newTag"
-    newTag.innerHTML=`<i class="fa-solid fa-circle-plus"></i>Add Tag`
-    tags.append(newTag)
-} 
 
 function noteView(id){
     let note = noteList.find(note=>note.id===Number(id));
@@ -184,7 +193,7 @@ function noteView(id){
             </div>
             <div class="noteViewFoot">
                 <div class="noteViewFootTasks">
-                    <p>${note.category}</p>
+                    <p>${note.noteTags}</p>
                     <i class="${fav}"></i>
                 </div>
                 <div class="noteViewButtons">
@@ -194,14 +203,43 @@ function noteView(id){
             </div>
      
     `;
-    noteViewOverlay.append(noteView)
+    noteViewOverlay.append(noteView);
 
 }
 
 function deleteNotes(id){
     let FilteredNote = noteList.filter(note=>note.id!==Number(id));
-    noteList=FilteredNote
+    noteList=FilteredNote;
     saveLocal();
     noteViewOverlay.style.display="none";
     renderNotes();
+};
+
+
+function renderTag(){
+    tags.innerHTML=``;
+    tagList.forEach(tag=>{
+        let newTag = document.createElement("button");
+        newTag.innerText=tag.name;
+        tags.append(newTag);
+    });
+    let newTag = document.createElement("button");
+    newTag.className="newTag";
+    newTag.innerHTML=`<i class="fa-solid fa-circle-plus"></i>Add Tag`;
+    tags.append(newTag);
+
+};
+             
+function addTag(tagName){
+    let newTagObj ={
+        value:tagName,name:tagName
+    };
+    tagList.push(newTagObj);
+    saveTagsLocal();
+    renderTag();
+};
+
+function renderTagInHtml(){
+
+
 }
