@@ -7,15 +7,12 @@ let newTagOverlay = document.querySelector(".newTagOverlay");
 let noteViewOverlay = document.querySelector(".noteViewOverlay");
 let noteViewContain = document.querySelector(".noteViewContain");
 let NewNoteOverlay = document.querySelector(".NewNoteOverlay");
-let NewTagName = document.querySelector(".NewTagName")
+let NewTagName = document.querySelector(".NewTagName");
+let newTagForm = document.querySelector(".newTagForm");
+let selectTagList = document.querySelector(".selectTagList")
 let continueLearningCardList = document.querySelector(".continueLearningCardList")
 let noteList=[];
-let tagList = 
-[
-    {value:"HTML",name:"HTML"},
-    {value:"CSS",name:"CSS"},
-    {value:"JAVASCRIPT",name:"JAVASCRIPT"}      
-];
+let tagList = ["HTML","CSS","JAVASCRIPT"];
 
 
 
@@ -25,7 +22,7 @@ lodeLocal();
 loadTagsLocal();
 renderNotes();
 renderTag();
-
+renderTagInHtml();
 
 
 
@@ -41,6 +38,9 @@ main.addEventListener("click", function (e) {
         noteViewOverlay.style.display="flex";
         let note = e.target.closest(".continueLearningCard")
         noteView(note.id)
+    }
+    else if(e.target.closest(".newTag")){
+        newTagOverlay.style.display="flex";
     };
 });
 
@@ -75,10 +75,15 @@ newTagOverlay.addEventListener("click",function(e){
     if(e.target.closest(".NewTagSave")){
         e.preventDefault();
         addTag(NewTagName.value)
+        newTagOverlay.style.display="none";
+        newTagForm.reset();
+        
 
     }
     else if(e.target.className==="newTagOverlay"){
         newTagOverlay.style.display="none";
+        newTagForm.reset();
+
     };
 });
 
@@ -220,7 +225,8 @@ function renderTag(){
     tags.innerHTML=``;
     tagList.forEach(tag=>{
         let newTag = document.createElement("button");
-        newTag.innerText=tag.name;
+        print(tag)
+        newTag.innerText=tag;
         tags.append(newTag);
     });
     let newTag = document.createElement("button");
@@ -231,15 +237,16 @@ function renderTag(){
 };
              
 function addTag(tagName){
-    let newTagObj ={
-        value:tagName,name:tagName
-    };
-    tagList.push(newTagObj);
+    tagList.push(tagName);
     saveTagsLocal();
     renderTag();
 };
 
 function renderTagInHtml(){
-
-
+    tagList.forEach(tagName=>{
+        let option = document.createElement("option")
+        option.value=tagName;
+        option.textContent=tagName;
+        selectTagList.append(option)
+    })
 }
