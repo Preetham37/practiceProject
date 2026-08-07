@@ -240,9 +240,11 @@ function addTag(tagName){
     tagList.push(tagName);
     saveTagsLocal();
     renderTag();
+    renderTagInHtml();
 };
 
 function renderTagInHtml(){
+    selectTagList.innerHTML=``;
     tagList.forEach(tagName=>{
         let option = document.createElement("option")
         option.value=tagName;
